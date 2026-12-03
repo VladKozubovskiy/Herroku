@@ -17,7 +17,7 @@ public class BaseTest {
     public void setUp() {
         EdgeOptions options = new EdgeOptions();
         options.addArguments("Start-maximized");
-        options.addArguments("headless");
+        //options.addArguments("headless");
         options.addArguments("incognito");
         driver = new EdgeDriver(options);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
