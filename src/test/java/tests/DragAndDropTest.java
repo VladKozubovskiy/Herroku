@@ -1,16 +1,13 @@
 package tests;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.testng.annotations.Test;
 
 public class DragAndDropTest extends BaseTest {
-    @Test
-    @DisplayName("Перетаскивание квадрата А в В")
+    @Test(description = "Перетаскивание квадрата А в В")
     public void testHerrokuTest() {
-        dragPage.open();
+        dragPage.openPage();
         dragPage.dragAToB();
-        assertEquals("B", dragPage.getLeftSquareText(), "Квадраты не поменялись местами");
+        softly.assertEquals(dragPage.getLeftSquareText(), "B", "Квадраты не поменялись местами");
+        softly.assertAll();
     }
 }

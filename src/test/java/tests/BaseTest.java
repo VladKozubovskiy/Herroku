@@ -1,31 +1,37 @@
 package tests;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.edge.EdgeDriver;
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
 import org.openqa.selenium.edge.EdgeOptions;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.asserts.SoftAssert;
 import pages.DragPage;
 
 import java.time.Duration;
 
-public class BaseTest {
-    WebDriver driver;
-    DragPage dragPage;
+import static com.codeborne.selenide.WebDriverRunner.clearBrowserCache;
 
-    @BeforeEach
+public class BaseTest {
+    protected DragPage dragPage;
+    protected SoftAssert softly;
+
+    @BeforeMethod
     public void setUp() {
+        Configuration.browser = "Edge";
+        Configuration.baseUrl = "https://the-internet.herokuapp.com";
+        Configuration.timeout = 5000;
+        Configuration.browserSize = "1920x1080";
         EdgeOptions options = new EdgeOptions();
-        options.addArguments("Start-maximized");
-        //options.addArguments("headless");
         options.addArguments("incognito");
-        driver = new EdgeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        dragPage = new DragPage(driver);
+        Configuration.browserCapabilities = options;
+        dragPage = new DragPage();
+        softly = new SoftAssert();
     }
 
-    @AfterEach
+    @AfterMethod
     public void setQuit() {
-        driver.quit();
+        clearBrowserCache();
+        Selenide.closeWebDriver();
     }
 }
