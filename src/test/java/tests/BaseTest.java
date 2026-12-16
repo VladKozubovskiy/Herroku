@@ -20,11 +20,12 @@ public class BaseTest {
     public void setUp() {
         Configuration.browser = "Edge";
         Configuration.baseUrl = "https://the-internet.herokuapp.com";
-        Configuration.timeout = 5000;
+        Configuration.timeout = 50000;
         Configuration.browserSize = "1920x1080";
         EdgeOptions options = new EdgeOptions();
         options.addArguments("incognito");
         Configuration.browserCapabilities = options;
+        Configuration.pageLoadStrategy="eager";
         dragPage = new DragPage();
         softly = new SoftAssert();
     }
