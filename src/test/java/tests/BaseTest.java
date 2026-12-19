@@ -8,8 +8,6 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.asserts.SoftAssert;
 import pages.DragPage;
 
-import java.time.Duration;
-
 import static com.codeborne.selenide.WebDriverRunner.clearBrowserCache;
 
 public class BaseTest {
@@ -25,7 +23,7 @@ public class BaseTest {
         EdgeOptions options = new EdgeOptions();
         options.addArguments("incognito");
         Configuration.browserCapabilities = options;
-        Configuration.pageLoadStrategy="eager";
+        Configuration.pageLoadStrategy = "eager";
         dragPage = new DragPage();
         softly = new SoftAssert();
     }
